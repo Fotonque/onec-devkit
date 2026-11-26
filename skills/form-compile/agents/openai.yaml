@@ -1,0 +1,4 @@
+interface:
+  display_name: "1C Form Compile"
+  short_description: "Create .1cform DSL files and compile them to Form.xml."
+  default_prompt: "Create a managed form DSL file for this 1C object."

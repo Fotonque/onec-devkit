@@ -1,0 +1,17 @@
+{
+  "name": "aib-1c",
+  "owner": {
+    "name": "Ivan Razhevy"
+  },
+  "plugins": [
+    {
+      "name": "onec-devkit",
+      "source": "./",
+      "description": "Инструменты разработки 1С для AI-агентов: стандарты BSL, пакетный режим Конфигуратора, генерация расширений и форм из DSL.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ivan Razhevy"
+      }
+    }
+  ]
+}

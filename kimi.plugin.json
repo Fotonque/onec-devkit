@@ -1,0 +1,41 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "onec-devkit",
+  "version": "1.0.0",
+  "description": "Инструменты разработки 1С:Предприятие 8.3: стандарты кода BSL и аудит производительности, пакетный режим Конфигуратора, генерация расширений и форм из DSL.",
+  "keywords": ["1c", "1c-enterprise", "bsl", "designer", "extension", "cfe"],
+  "author": "Ivan Razhevy",
+  "license": "UNKNOWN",
+  "interface": {
+    "displayName": "1C DevKit",
+    "shortDescription": "Стандарты BSL, пакетный режим Конфигуратора, генерация расширений и форм 1С из DSL.",
+    "longDescription": "Инструменты разработки 1С:Предприятие 8.3: стандарты кода BSL и аудит производительности, пакетный режим Конфигуратора, генерация расширений и форм из DSL.",
+    "developerName": "Ivan Razhevy",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "en-US",
+    "tryPrompts": [
+      "Проверь код 1С по стандартам и найди проблемы производительности",
+      "Выгрузи конфигурацию в XML и загрузи только изменённые объекты",
+      "Создай структуру расширения 1С и скомпилируй форму"
+    ],
+    "skillOverrides": {
+      "onec-bsl": {
+        "displayName": "1C: стандарты кода BSL",
+        "description": "Написание и аудит кода 1С (BSL) и запросов по стандартам v8std и правилам sonar-bsl."
+      },
+      "1c-cli": {
+        "displayName": "1С: пакетный режим",
+        "description": "Выгрузка/загрузка конфигурации и расширений в XML, cf/cfe/dt, хранилище конфигурации из командной строки."
+      },
+      "onec-extension-structure": {
+        "displayName": "1C: структура расширения",
+        "description": "Генерация структуры расширения 1С из компактного DSL и сборка XML-метаданных и BSL-модулей."
+      },
+      "form-compile": {
+        "displayName": "1C: компилятор форм",
+        "description": "Создание управляемых форм 1С из .1cform DSL и компиляция в Ext/Form.xml."
+      }
+    }
+  },
+  "skills": "./skills/"
+}

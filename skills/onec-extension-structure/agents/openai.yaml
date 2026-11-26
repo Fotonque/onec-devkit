@@ -1,0 +1,4 @@
+interface:
+  display_name: "1C Extension Structure"
+  short_description: "Generate compact 1C extension structure DSL files."
+  default_prompt: "Create a compact 1C extension structure DSL file from this task."
