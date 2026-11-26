@@ -30,7 +30,7 @@
 Каталог плагина одновременно является маркетплейсом (`.claude-plugin/marketplace.json`):
 
 ```
-/plugin marketplace add https://github.com/<owner>/onec-devkit
+/plugin marketplace add https://github.com/RazhevII/onec-devkit
 /plugin install onec-devkit@aib-1c
 ```
 
