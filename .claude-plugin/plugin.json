@@ -1,7 +1,7 @@
 {
   "name": "onec-devkit",
   "displayName": "1C DevKit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Инструменты разработки 1С:Предприятие 8.3 для AI-агентов: стандарты кода BSL и аудит производительности (onec-bsl), пакетный режим Конфигуратора из командной строки (1c-cli), генерация структуры расширений из DSL (onec-extension-structure), компиляция управляемых форм из DSL (form-compile).",
   "author": {
     "name": "Ivan Razhevy"

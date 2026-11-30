@@ -8,7 +8,7 @@
       "name": "onec-devkit",
       "source": "./",
       "description": "Инструменты разработки 1С для AI-агентов: стандарты BSL, пакетный режим Конфигуратора, генерация расширений и форм из DSL.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Ivan Razhevy"
       }

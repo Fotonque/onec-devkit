@@ -146,12 +146,16 @@ function Initialize-ProjectClaudeMd([string]$project) {
 # ---------- состояние выгрузки ----------
 
 # Каталог состояния выгрузки: .claude\1c\state\<путь выгрузки от проекта через _>.
+function Get-StatePath([string]$project, [string]$root) {
+    $name = (Get-RelPath $project $root) -replace '/', '_'
+    if (-not $name) { $name = '_root' }
+    Join-Path (Join-Path (Get-SettingsDir $project) 'state') $name
+}
+
 function Get-StateDir([string]$root) {
     $project = Find-ProjectRoot $root
     if (-not $project) { throw "Выгрузка $root не внутри проекта (нет .claude\1c выше)." }
-    $name = (Get-RelPath $project $root) -replace '/', '_'
-    if (-not $name) { $name = '_root' }
-    $dir = Join-Path (Join-Path (Get-SettingsDir $project) 'state') $name
+    $dir = Get-StatePath $project $root
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     return $dir
 }

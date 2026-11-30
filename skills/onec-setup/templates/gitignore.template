@@ -1,0 +1,16 @@
+# Локальные данные DevKit
+/.claude/1c/config.json
+/.claude/1c/state/
+/.claude/1c/logs/
+/.claude/1c/history/
+/.claude/1c/history.log
+
+# Секреты и двоичные выгрузки
+.env
+.env.*
+*.key
+*.pem
+*.1cd
+*.dt
+*.cf
+*.cfe
