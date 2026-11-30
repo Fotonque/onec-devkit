@@ -1,0 +1,9 @@
+{
+  "name": "onec-devkit",
+  "version": "1.0.0",
+  "description": "1C:Enterprise development toolkit: BSL standards, Designer CLI, extension structure and managed forms.",
+  "author": { "name": "Ivan Razhevy" },
+  "repository": "https://github.com/RazhevII/onec-devkit",
+  "skills": "./skills/",
+  "hooks": "./hooks/cursor-hooks.json"
+}

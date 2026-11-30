@@ -41,7 +41,8 @@ param(
     [string]$Platform,
     [string]$Repo,
     [string]$RepoUser,
-    [string]$RepoPassword
+    [string]$RepoPassword,
+    [ValidateSet('Cursor')][string]$Profile
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -69,7 +70,7 @@ if (-not $config) {
     }
     Save-ProjectConfig $projectRoot $config
     Write-Host "Создан проект: $projectRoot\.claude\1c\config.json"
-    Initialize-ProjectClaudeMd $projectRoot
+    if ($Profile -ne 'Cursor') { Initialize-ProjectClaudeMd $projectRoot }
 } elseif ($initGiven) {
     if ($File)   { $config.infobase.file = $File; $config.infobase.server = '' }
     if ($Server) { $config.infobase.server = $Server; $config.infobase.file = '' }
@@ -82,6 +83,10 @@ if (-not $config) {
     if ($RepoPassword) { $config.repository.password = $RepoPassword }
     Save-ProjectConfig $projectRoot $config
     Write-Host 'config.json обновлён переданными параметрами.'
+}
+
+if ($Profile -eq 'Cursor') {
+    & (Join-Path $PSScriptRoot 'Initialize-Project.ps1') -Project $projectRoot -Profile Cursor
 }
 
 # ---------- все цели ----------

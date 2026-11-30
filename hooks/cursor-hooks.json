@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "& (Join-Path $env:CURSOR_PLUGIN_ROOT 'hooks/track-change.ps1') -Cursor",
+        "timeout": 15
+      }
+    ]
+  }
+}

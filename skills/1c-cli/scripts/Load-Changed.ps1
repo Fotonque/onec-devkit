@@ -80,8 +80,12 @@ $startUtc = (Get-Date).ToUniversalTime()
 # ---------- полная или частичная ----------
 $reason = $null
 if ($Full) { $reason = 'запрошена полная загрузка (-Full)' }
-elseif (-not $state -or -not (Get-LastSyncUtc $state)) { $reason = 'выгрузка ещё не синхронизировалась с базой' }
-elseif ($state.infobase -ne $ibKey) { $reason = "последняя синхронизация была с другой базой ($($state.infobase))" }
+elseif (-not $state -or -not (Get-LastSyncUtc $state)) {
+    throw 'Нет контрольной точки синхронизации. Сверь выгрузку и выполни Dump-Config.ps1 либо явно запланируй полную загрузку с -Full.'
+}
+elseif ($state.infobase -ne $ibKey -or [string]$state.extension -ne [string]$Extension) {
+    throw 'Контрольная точка относится к другой ИБ или расширению. Сверь цель и выполни Dump-Config.ps1 либо явно запланируй полную загрузку с -Full.'
+}
 else {
     $deleted = @($journal.Items.Keys | Where-Object { $journal.Items[$_] -eq 'D' })
     if ($deleted.Count) { $reason = "в журнале есть удаления: $($deleted -join ', ')" }

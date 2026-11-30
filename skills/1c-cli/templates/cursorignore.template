@@ -1,0 +1,32 @@
+# Бинарные выгрузки 1С
+**/*.cf
+**/*.cfe
+**/*.epf
+**/*.erf
+**/*.dt
+**/*.1cd
+
+# Архивы
+**/*.zip
+**/*.rar
+**/*.7z
+
+# Временные файлы
+**/*.tmp
+**/*.bak
+**/*.log
+**/temp/**
+**/backups/**
+
+# Конфиденциальные данные
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/secrets/**
+# 1C DevKit
+**/.claude/1c/config.json
+**/.claude/1c/logs/**
+**/.claude/1c/history/**
+**/.claude/1c/history.log
+**/.claude/1c/state/**
