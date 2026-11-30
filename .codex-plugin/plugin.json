@@ -1,6 +1,6 @@
 {
   "name": "onec-devkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "1C:Enterprise development toolkit for AI agents: BSL code standards and performance audit (onec-bsl), Designer batch mode CLI (1c-cli), extension structure DSL builder (onec-extension-structure), managed form DSL compiler (form-compile).",
   "author": {
     "name": "Ivan Razhevy"

@@ -10,6 +10,18 @@
 | `1c-cli` | Пакетный режим Конфигуратора из командной строки: выгрузка/загрузка конфигурации и расширений в XML (в т.ч. только изменённых объектов), cf/cfe/dt, хранилище конфигурации |
 | `onec-extension-structure` | Генерация структуры расширения 1С из компактного DSL (`extension.structure.1cdsl`): объекты, реквизиты, регистры, подсистемы, БСП, HTTP-сервисы; сборка XML-метаданных и BSL-модулей |
 | `form-compile` | Создание управляемых форм 1С из `.1cform` DSL и компиляция в `Ext/Form.xml` |
+| `onec-setup` | Диагностика среды, проекта, BSL Language Server и MCP. Подготовка файлов нового проекта по согласованию |
+
+Для первой настройки или диагностики ошибки попросите ассистента запустить
+`onec-setup`. Из PowerShell можно выполнить проверку напрямую:
+
+```powershell
+& "<путь к пакету>/skills/onec-setup/scripts/Test-Environment.ps1" -Project "<корень проекта>" -Assistant Cursor | Format-List
+```
+
+Для другого ассистента укажите `Codex`, `'Claude Code'` или `Kimi`.
+Скрипт возвращает статусы и способы устранения, не подключаясь к ИБ или
+хранилищу. `-SkipMcpProbe` отключает сетевую проверку локального MCP.
 
 ## Хук
 
@@ -50,7 +62,7 @@
 Локальный импорт должен быть разрешён настройками Cursor.
 
 В чате Agent выберите скилл через меню `/`: `1c-cli`, `onec-bsl`,
-`onec-extension-structure` или `form-compile`. Используйте имя из меню.
+`onec-extension-structure`, `form-compile` или `onec-setup`. Используйте имя из меню.
 BSL MCP подключается отдельно, если проекту нужны диагностика и навигация.
 
 Откройте корень проекта 1С. Для готовой выгрузки настройте `.cursorignore` без
@@ -96,6 +108,7 @@ onec-devkit/
     1c-cli/               SKILL.md + scripts/ (PowerShell) + reference/
     onec-extension-structure/  SKILL.md + scripts/ (Python, PowerShell) + references/
     form-compile/         SKILL.md + scripts/ (Python)
+    onec-setup/           диагностика среды, справки ассистентов и шаблоны проекта
   hooks/                  хуки журнала правок для Claude Code и Cursor
 ```
 
