@@ -11,6 +11,7 @@
 | `onec-extension-structure` | Генерация структуры расширения 1С из компактного DSL (`extension.structure.1cdsl`): объекты, реквизиты, регистры, подсистемы, БСП, HTTP-сервисы; сборка XML-метаданных и BSL-модулей |
 | `form-compile` | Создание управляемых форм 1С из `.1cform` DSL и компиляция в `Ext/Form.xml` |
 | `onec-setup` | Диагностика среды, проекта, BSL Language Server и MCP. Подготовка файлов нового проекта по согласованию |
+| `1c-data-http` | Чтение и запись данных ИБ по HTTP без COM: расширение «АгентДанных» (`/hs/agent`) и OData; публикация файловой ИБ автономным сервером `ibsrv`, серверной — веб-сервером |
 
 Для первой настройки или диагностики ошибки попросите ассистента запустить
 `onec-setup`. Из PowerShell можно выполнить проверку напрямую:
@@ -33,7 +34,8 @@
 
 - Windows, Windows PowerShell 5.1+ (для `1c-cli` и хука)
 - Платформа 1С 8.3 (для `1c-cli` и сборки расширений)
-- Python 3 (для скриптов `onec-extension-structure` и `form-compile`)
+- Python 3 (для скриптов `onec-extension-structure`, `form-compile` и `1c-data-http`)
+- Платформа 1С 8.3.24+ с утилитами `ibsrv` и `ibcmd` (для публикации и установки расширения в `1c-data-http`)
 
 ## Установка
 
@@ -109,6 +111,7 @@ onec-devkit/
     onec-extension-structure/  SKILL.md + scripts/ (Python, PowerShell) + references/
     form-compile/         SKILL.md + scripts/ (Python)
     onec-setup/           диагностика среды, справки ассистентов и шаблоны проекта
+    1c-data-http/         SKILL.md + scripts/ (Python) + extension/ + examples/ + references/
   hooks/                  хуки журнала правок для Claude Code и Cursor
 ```
 
@@ -116,3 +119,4 @@ onec-devkit/
 
 - `onec-bsl`, `onec-extension-structure`, `form-compile` — Ivan Razhevy
 - `1c-cli` и хук — Victor
+- `1c-data-http` — igor
